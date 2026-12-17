@@ -31,7 +31,7 @@ def login():
 ```
 
 ## Idea
-- Vì điều kiện để xuất flag chỉ yêu cầu _userid="admin"_ mà không quan tâm password, ta chỉ cần lấy tất cả tuple có _userid="admin"_. Câu lệnh sql gửi cho database xử lí sẽ truyền trực tiếp tham số userid và userpassword không qua xử lí, có thể lợi dụng lỗ hổng này -> Chỉ cần nhập userid sao cho có thể comment toàn bộ phần nhập password.
+- Vì điều kiện để xuất flag chỉ yêu cầu _userid="admin"_ mà không quan tâm password, ta chỉ cần lấy tất cả tuple có _userid="admin"_. Câu lệnh sql gửi cho database xử lí sẽ truyền trực tiếp tham số _userid_ và _userpassword_ không qua xử lí, có thể lợi dụng lỗ hổng này -> Chỉ cần nhập _userid_ sao cho có thể comment toàn bộ phần nhập password.
 - Nhập _userid=``admin"--``_ (password nhập gì cũng được) câu lệnh sql gửi đi sẽ trở thành ``select * from users where userid="admin"--" and userpassword="{userpassword}"``, lúc này toàn bộ phần password đã bị comment, tương ứng với câu lệnh ``sql select * from users where userid="admin"``. Thoả điều kiện lấy toàn bộ tuple có _userid="admin"_ sẽ có flag.
 
 ![](images/2.png)
